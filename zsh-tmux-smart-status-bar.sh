@@ -3,7 +3,7 @@
 # TODO may remove this cause you can do trimming and padding natively in tmux
 # https://github.com/tmux/tmux/wiki/Formats#trimming-and-padding
 _TMUX_WINDOW_NAME_MAX_LEN=27
-_TMUX_HOSTNAME="${SSH_ALIAS:-"$(hostname -s)"}"
+_TMUX_HOSTNAME="${SSH_ALIAS:-"$(hostname)"}"
 _TMUX_IS_TMUX="$([[ "$TERM" == tmux-* ]] && echo 1 || echo 0)"
 # store on init, allow user to set either
 _TMUX_AWS_DEFAULT_REGION="${_TMUX_AWS_DEFAULT_REGION-"$AWS_DEFAULT_REGION"}"
@@ -36,8 +36,8 @@ _tmux_smart_title_set_title() {
 
             if [[ -n "$_TMUX_WINDOW_NAME_OVERRIDE" ]]; then
                 text="$_TMUX_WINDOW_NAME_OVERRIDE"
-            # inside an SSH session
-            elif (( _TMUX_TITLE_WINDOW_IN_SSH )) && [ -n "$SSH_CLIENT" ]; then
+            # inside an SSH session or microsandbox
+            elif (( _TMUX_TITLE_WINDOW_IN_SSH )) && [ -n "$SSH_CLIENT" ] || [ -d /.msb ]; then
                 text="$USER@$_TMUX_HOSTNAME: $text"
             fi
             printf "\ek%s\e\\" "${text:0:_TMUX_WINDOW_NAME_MAX_LEN}" >/dev/tty
