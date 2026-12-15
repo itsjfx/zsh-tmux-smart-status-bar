@@ -84,6 +84,10 @@ _tmux_status_bar_precmd_hook() {
         if [ -n "$SSH_CONNECTION" ]; then
             output+=("󰢹 $USER@$_TMUX_HOSTNAME")
         fi
+        # microsandbox
+        if [ -d /.msb ]; then
+            output+=(" $USER@$_TMUX_HOSTNAME")
+        fi
         if [ -n "$AWS_PROFILE" ]; then
             # only show region if its not the default one, to avoid filling up the bar
             if [ "$_TMUX_AWS_DEFAULT_REGION" != "${AWS_REGION:-$AWS_DEFAULT_REGION}" ]; then
